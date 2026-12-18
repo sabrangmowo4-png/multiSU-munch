@@ -1,4 +1,4 @@
-name: VORQEN Munch | MultiSU + SUSFS 2.4.0 + NoMount 2.3.1
+name: VORQEN Munch | MultiSU + SUSFS 2.4.0 + NoMount 2.4.0
 # Nama yang tampil di tab Actions dan daftar workflow (hanya label, tidak mempengaruhi build).
 # run-name = judul tiap run, memuat commit driver KSU yang dipakai saat Run workflow.
 run-name: VORQEN Munch - MultiSU ${{ inputs.ksu_ref || 'aa9aaef5' }}
@@ -18,7 +18,7 @@ run-name: VORQEN Munch - MultiSU ${{ inputs.ksu_ref || 'aa9aaef5' }}
 # versionCode manager = versi ksud di APK-nya; dikunci di env VER_* dan dibandingkan dengan upstream oleh langkah
 # "Cek versi manager vs upstream" (peringatan saja). Perbarui VER_* bila APK manager diperbarui.
 # SUSFS: patch kernel-side Jack v2.4.0 rev (11) tertanam di file ini (sha256 341ff405...), 10 opsi CONFIG_KSU_SUSFS_*.
-# NoMount: v2.3.1 (maxsteeel), built-in; pasang juga metamodule NoMount v2.3.1 lewat manager setelah flash.
+# NoMount: v2.4.0 (maxsteeel), built-in; pasang juga metamodule NoMount v2.4.0 lewat manager setelah flash.
 # fgetpriority (aerath-stuff): menyaring sys_getpriority/setpriority/ioprio_get/ioprio_set untuk UID aplikasi lain.
 #   Dibangun BUILT-IN (drivers/fgetpriority, CONFIG_FGETPRIORITY=y). Matikan lewat input fgetpriority.
 
@@ -72,7 +72,7 @@ env:
   KBUILD_BUILD_USER: ${{ inputs.build_user || 'kurosakiJin' }}
   KBUILD_BUILD_HOST: ${{ inputs.build_host || 'bankai' }}
   TZ: Asia/Jakarta
-  NOMOUNT_VERSION: v2.3.1
+  NOMOUNT_VERSION: v2.4.0
   KERNEL_REPO: https://github.com/liyafe1997/kernel_xiaomi_sm8250_mod
   KERNEL_BRANCH: android15-lineage22-mod
   DEVICE: munch
@@ -1382,7 +1382,7 @@ jobs:
           PY
           grep -n -A6 'config KALLSYMS_ALL' init/Kconfig
 
-      - name: Setup NoMount (v2.3.1)
+      - name: Setup NoMount (v2.4.0)
         working-directory: kernel_source
         run: |
           set -eo pipefail
